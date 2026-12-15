@@ -4,6 +4,7 @@ let Npalabra2 =  []
 let Npalabra3 = []
 let Npalabra4 =  []
 
+
 var llave = []
 var letrasS = []
 
@@ -101,32 +102,89 @@ function desnumerar(arr, final){
     }
     return final
 }
+function cosm(frase, llave){
+
+for (let i = 0; i < llave.length; i++) {
+    while (true){
+        if (llave.length < frase.length){
+            llave.push(...llave)
+        }
+        else{
+            break;
+        }
+    }
+
+    frase[i] += llave[i];
+}
+return frase
+}
+function cosmin(frase, llave){
+
+for (let i = 0; i < llave.length; i++) {
+    while (true){
+        if (llave.length < frase.length){
+            llave.push(...llave)
+        }
+        else{
+            break;
+        }
+    }
+
+    frase[i] -= llave[i];
+}
+return frase
+}
+
 function cifrar(){
     Npalabra = numerar(llave, Nclave)
     Npalabra2 = numerar(letrasS, Nletras)
+    let areglo = cosm(Npalabra2, Npalabra);
+    //versión en texto
+    let clave = Npalabra2.join("")
+    let palabra = areglo.join("")
+
+    console.log("----------------------------")
+    console.log("clave " + clave)
+    console.log("----------------------------")
+    console.log("frase " + palabra)
+
+    Npalabra3 = desnumerar(Npalabra, Nclave)
+    Npalabra4 = desnumerar(Npalabra2, Nletras)
 
     //versión en texto
-    let clave = Npalabra.join("")
-    let palabra = Npalabra2.join("")
+    let clave2 = Npalabra3.join("")
+    let palabra2 = Npalabra4.join("")
 
     console.log("----------------------------")
-    console.log("clave" + clave)
+    console.log("clave " + clave2)
     console.log("----------------------------")
-    console.log("frase" + palabra)
-    document.getElementById("cifrar").innerHTML = palabra;
+    console.log("frase " + palabra2)
+    document.getElementById("cifrar").innerHTML = palabra2;
 }
 
 function decifrar(){
+    Npalabra = numerar(llave, Nclave)
+    Npalabra2 = numerar(letrasS, Nletras)
+    let areglo = cosmin(Npalabra2, Npalabra);
+    //versión en texto
+    let clave = Npalabra2.join("")
+    let palabra = areglo.join("")
+
+    console.log("----------------------------")
+    console.log("clave " + clave)
+    console.log("----------------------------")
+    console.log("frase " + palabra)
+
     Npalabra3 = desnumerar(Npalabra, Nclave)
-    Npalabra2 = desnumerar(Npalabra2, Nletras)
+    Npalabra4 = desnumerar(Npalabra2, Nletras)
 
     //versión en texto
-    let clave = Npalabra.join("")
-    let palabra = Npalabra2.join("")
+    let clave2 = Npalabra3.join("")
+    let palabra2 = Npalabra4.join("")
 
     console.log("----------------------------")
-    console.log("clave" + clave)
+    console.log("clave " + clave2)
     console.log("----------------------------")
-    console.log("frase" + palabra)
-    document.getElementById("decifrar").innerHTML = palabra;
+    console.log("frase " + palabra2)
+    document.getElementById("decifrar").innerHTML = palabra2;
 }
