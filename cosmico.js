@@ -4,7 +4,6 @@ let Npalabra2 =  []
 let Npalabra3 = []
 let Npalabra4 =  []
 
-
 var llave = []
 var letrasS = []
 
@@ -69,6 +68,13 @@ function numerar(arr, final){
 function desnumerar(arr, final){
     final = []
     for (let i of arr) {
+        if (i >= 27){
+            i = i % 27
+        }
+        else if(i < 0){
+            i = (i + 27) % 27
+        }
+        
         switch(Number(i)){
             case 0:  final.push("A"); break;
             case 1:  final.push("B"); break;
@@ -99,6 +105,7 @@ function desnumerar(arr, final){
             case 26: final.push("Z"); break;
             default: break;
         }
+    
     }
     return final
 }
@@ -118,6 +125,7 @@ for (let i = 0; i < llave.length; i++) {
 }
 return frase
 }
+
 function cosmin(frase, llave){
 
 for (let i = 0; i < llave.length; i++) {
