@@ -1,14 +1,11 @@
-let Npalabra = []
-let Npalabra2 =  []
-
-let Npalabra3 = []
-let Npalabra4 =  []
+const alfabeto = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+const N = alfabeto.length;
 
 var llave = []
 var letrasS = []
 
-var Nclave = []
-var Nletras = []
+
+
 
 function separar(){
     let clave = document.getElementById("clave").value;
@@ -27,33 +24,33 @@ function separar(){
 
 }
 
-function numerar(arr, final){
+function numerar(arr){
     separar();
     final = []
     for (let i of arr) {
         switch(i.toUpperCase()){
-            case "A": final.push(0); break;
+            case "A": case "Á": final.push(0); break;
             case "B": final.push(1); break;
             case "C": final.push(2); break;
             case "D": final.push(3); break;
-            case "E": final.push(4); break;
+            case "E": case "É": final.push(4); break;
             case "F": final.push(5); break;
             case "G": final.push(6); break;
             case "H": final.push(7); break;
-            case "I": final.push(8); break;
+            case "I": case "Í": final.push(8); break;
             case "J": final.push(9); break;
             case "K": final.push(10); break;
             case "L": final.push(11); break;
             case "M": final.push(12); break;
             case "N": final.push(13); break;
             case "Ñ": final.push(14); break;
-            case "O": final.push(15); break;
+            case "O": case "Ó": final.push(15); break;
             case "P": final.push(16); break;
             case "Q": final.push(17); break;
             case "R": final.push(18); break;
             case "S": final.push(19); break;
             case "T": final.push(20); break;
-            case "U": final.push(21); break;
+            case "U": case "Ú": case "Ü": final.push(21); break;
             case "V": final.push(22); break;
             case "W": final.push(23); break;
             case "X": final.push(24); break;
@@ -65,50 +62,15 @@ function numerar(arr, final){
     return final
 }
 
-function desnumerar(arr, final){
-    final = []
+function desnumerar(arr) {
+    final = [];
     for (let i of arr) {
-        if (i >= 27){
-            i = i % 27
-        }
-        else if(i < 0){
-            i = (i + 27) % 27
-        }
-        
-        switch(Number(i)){
-            case 0:  final.push("A"); break;
-            case 1:  final.push("B"); break;
-            case 2:  final.push("C"); break;
-            case 3:  final.push("D"); break;
-            case 4:  final.push("E"); break;
-            case 5:  final.push("F"); break;
-            case 6:  final.push("G"); break;
-            case 7:  final.push("H"); break;
-            case 8:  final.push("I"); break;
-            case 9:  final.push("J"); break;
-            case 10: final.push("K"); break;
-            case 11: final.push("L"); break;
-            case 12: final.push("M"); break;
-            case 13: final.push("N"); break;
-            case 14: final.push("Ñ"); break;
-            case 15: final.push("O"); break;
-            case 16: final.push("P"); break;
-            case 17: final.push("Q"); break;
-            case 18: final.push("R"); break;
-            case 19: final.push("S"); break;
-            case 20: final.push("T"); break;
-            case 21: final.push("U"); break;
-            case 22: final.push("V"); break;
-            case 23: final.push("W"); break;
-            case 24: final.push("X"); break;
-            case 25: final.push("Y"); break;
-            case 26: final.push("Z"); break;
-            default: break;
-        }
-    
+        i = ((i % N) + N) % N;
+        final.push(alfabeto[i]);
     }
-    return final
+  return final;
 }
+
 function cosm(frase, llave){
 
 for (let i = 0; i < llave.length; i++) {
@@ -144,8 +106,8 @@ return frase
 }
 
 function cifrar(){
-    Npalabra = numerar(llave, Nclave)
-    Npalabra2 = numerar(letrasS, Nletras)
+    let Npalabra = numerar(llave)
+    let Npalabra2 = numerar(letrasS)
     let areglo = cosm(Npalabra2, Npalabra);
     //versión en texto
     let clave = Npalabra2.join("")
@@ -156,8 +118,8 @@ function cifrar(){
     console.log("----------------------------")
     console.log("frase " + palabra)
 
-    Npalabra3 = desnumerar(Npalabra, Nclave)
-    Npalabra4 = desnumerar(Npalabra2, Nletras)
+    let Npalabra3 = desnumerar(Npalabra)
+    let Npalabra4 = desnumerar(Npalabra2)
 
     //versión en texto
     let clave2 = Npalabra3.join("")
@@ -171,8 +133,8 @@ function cifrar(){
 }
 
 function decifrar(){
-    Npalabra = numerar(llave, Nclave)
-    Npalabra2 = numerar(letrasS, Nletras)
+    let Npalabra = numerar(llave)
+    let Npalabra2 = numerar(letrasS)
     let areglo = cosmin(Npalabra2, Npalabra);
     //versión en texto
     let clave = Npalabra2.join("")
@@ -183,8 +145,8 @@ function decifrar(){
     console.log("----------------------------")
     console.log("frase " + palabra)
 
-    Npalabra3 = desnumerar(Npalabra, Nclave)
-    Npalabra4 = desnumerar(Npalabra2, Nletras)
+    let Npalabra3 = desnumerar(Npalabra)
+    let Npalabra4 = desnumerar(Npalabra2)
 
     //versión en texto
     let clave2 = Npalabra3.join("")
